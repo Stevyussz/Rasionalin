@@ -1035,11 +1035,21 @@ export function AsasWorkspace() {
               </button>
               <button
                 type="button"
-                onClick={() => startSession("all")}
+                onClick={() =>
+                  startSession(
+                    subject.priorityChapterIds && subject.priorityChapterIds.length > 0 ? "priority-all" : "all",
+                  )
+                }
                 className="btn-secondary min-h-[42px] px-4 text-xs sm:text-sm"
               >
                 <CalculatorIcon size={15} />
-                <span>Semua ({subject.questions.length} Soal)</span>
+                <span>
+                  {subject.priorityChapterIds && subject.priorityChapterIds.length > 0
+                    ? `Semua Kisi-Kisi (${
+                        subject.questions.filter((q) => subject.priorityChapterIds!.includes(q.chapterId)).length
+                      } Soal)`
+                    : `Semua (${subject.questions.length} Soal)`}
+                </span>
               </button>
               {subjectWrongIds.length > 0 && (
                 <button

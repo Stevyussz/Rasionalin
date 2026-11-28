@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { ASAS_SUBJECTS, buildAsasSession, getAsasSubject } from "../src/domain/asas";
 
 describe("ASAS Kelas XII Sains Curriculum & Bank Soal", () => {
-  it("provides all 5 science subjects with Matematika Wajib prioritized and strictly aligned to Ganjil XII syllabus", () => {
+  it("provides all 5 science subjects with MTK Wajib & MTK Lanjut prioritized and strictly aligned to Ganjil XII kisi-kisi", () => {
     expect(ASAS_SUBJECTS.map((s) => s.id)).toEqual([
       "mtk-wajib",
       "mtk-lanjut",
@@ -21,9 +21,31 @@ describe("ASAS Kelas XII Sains Curriculum & Bank Soal", () => {
     ]);
     expect(mtkWajib.priorityChapterIds).toEqual(["mtkw-pencacahan", "mtkw-peluang"]);
     expect(mtkWajib.questions.length).toBe(50);
+
+    const mtkLanjut = getAsasSubject("mtk-lanjut");
+    expect(mtkLanjut.chapters.map((c) => c.id)).toEqual([
+      "mtkl-limit-aljabar",
+      "mtkl-limit-trig",
+      "mtkl-lingkaran-elips",
+      "mtkl-turunan",
+      "mtkl-integral",
+    ]);
+    expect(mtkLanjut.priorityChapterIds).toEqual([
+      "mtkl-limit-aljabar",
+      "mtkl-limit-trig",
+      "mtkl-lingkaran-elips",
+      "mtkl-turunan",
+    ]);
+    expect(mtkLanjut.questions.length).toBe(59);
+
+    // Every single official Kisi-Kisi indicator (#1 through #40) in KISI-KISI ASAS GANJIL MTL 12.docx must be covered
+    for (let kisiNo = 1; kisiNo <= 40; kisiNo += 1) {
+      const hasKisi = mtkLanjut.questions.some((q) => q.triggerTag.includes(`Kisi #${kisiNo} `));
+      expect(hasKisi, `Missing MTK Lanjut Kisi #${kisiNo}`).toBe(true);
+    }
   });
 
-  it("contains >=25 verified questions per subject (130 total) with valid keys, chapters, formulas, and zero em-dashes", () => {
+  it("contains >=25 verified questions per subject (184 total) with valid keys, chapters, formulas, and zero em-dashes", () => {
     const seenIds = new Set<string>();
     let totalQuestions = 0;
 
@@ -57,10 +79,10 @@ describe("ASAS Kelas XII Sains Curriculum & Bank Soal", () => {
       }
     }
 
-    expect(totalQuestions).toBe(150);
+    expect(totalQuestions).toBe(184);
   });
 
-  it("builds 20-question priority tryout for MTK Wajib and balanced 15-question tryouts for other subjects", () => {
+  it("builds 20-question priority tryouts, priority-all sessions without archived chapters, and balanced 15-question tryouts", () => {
     for (const sub of ASAS_SUBJECTS) {
       const tryout = buildAsasSession({ subjectId: sub.id, mode: "tryout", seed: 42 });
       const expectedCount = sub.tryoutCount ?? 15;
@@ -79,6 +101,14 @@ describe("ASAS Kelas XII Sains Curriculum & Bank Soal", () => {
       });
       expect(remedial.questions.map((q) => q.id).sort()).toEqual([...sampleWrong].sort());
     }
+
+    const mtkLanjutPriorityAll = buildAsasSession({
+      subjectId: "mtk-lanjut",
+      mode: "priority-all",
+      seed: 12,
+    });
+    expect(mtkLanjutPriorityAll.questions.length).toBe(53);
+    expect(mtkLanjutPriorityAll.questions.some((q) => q.chapterId === "mtkl-integral")).toBe(false);
 
     const mtk = getAsasSubject("mtk-wajib");
     const firstCh = buildAsasSession({

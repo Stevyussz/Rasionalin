@@ -47,7 +47,7 @@ function shuffleWithSeed<T>(items: T[], seedInput: number): T[] {
   return arr;
 }
 
-export type AsasSessionMode = "chapter" | "tryout" | "all" | "wrong-only";
+export type AsasSessionMode = "chapter" | "tryout" | "priority-all" | "all" | "wrong-only";
 
 export function buildAsasSession(params: {
   subjectId: AsasSubjectId;
@@ -81,6 +81,16 @@ export function buildAsasSession(params: {
       title: `${subject.shortName} · Bab ${ch.order}: ${ch.shortTitle}`,
       subtitle: "Latihan terfokus per bab dengan Rumus & Pembahasan dari Nol",
       questions: shuffleWithSeed(qs, seed),
+    };
+  }
+
+  if (params.mode === "priority-all") {
+    const prioritySet = new Set(subject.priorityChapterIds ?? subject.chapters.map((c) => c.id));
+    const focusQuestions = subject.questions.filter((q) => prioritySet.has(q.chapterId));
+    return {
+      title: `Latihan Penuh Kisi-Kisi · ${subject.name}`,
+      subtitle: `${focusQuestions.length} soal terfokus khusus bab yang keluar di ujian`,
+      questions: shuffleWithSeed(focusQuestions, seed),
     };
   }
 
