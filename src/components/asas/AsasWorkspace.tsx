@@ -20,6 +20,8 @@ import {
   TutorChatIcon,
 } from "@/components/icons/ArchitecturalIcons";
 import { AsasAiDrawer } from "@/components/asas/AsasAiDrawer";
+import { AsasCheatSheetModal } from "@/components/asas/AsasCheatSheetModal";
+import { AsasMaturityCheck } from "@/components/asas/AsasMaturityCheck";
 import { AppShell } from "@/components/layout/AppShell";
 import { ComboCelebration } from "@/components/feedback/ComboCelebration";
 import { MathText } from "@/components/math/MathText";
@@ -85,6 +87,8 @@ export function AsasWorkspace() {
   const [memoryTestMode, setMemoryTestMode] = useState(false);
   const [revealedFormulaIds, setRevealedFormulaIds] = useState<string[]>([]);
   const [exampleIdx, setExampleIdx] = useState(0);
+  const [stepByStepExampleMode, setStepByStepExampleMode] = useState(false);
+  const [revealedStepCount, setRevealedStepCount] = useState(1);
   const [progress, setProgress] = useState<AsasProgressState>(DEFAULT_PROGRESS);
   const [soundOn, setSoundOn] = useState(true);
 
@@ -97,6 +101,7 @@ export function AsasWorkspace() {
   const [selectedKey, setSelectedKey] = useState<AsasOptionKey | null>(null);
   const [hintStage, setHintStage] = useState<0 | 1 | 2>(0);
   const [aiDrawerOpen, setAiDrawerOpen] = useState(false);
+  const [cheatSheetOpen, setCheatSheetOpen] = useState(false);
   const [scratchpadOpen, setScratchpadOpen] = useState(false);
   const [streak, setStreak] = useState(0);
   const [comboTrigger, setComboTrigger] = useState(0);
@@ -181,6 +186,7 @@ export function AsasWorkspace() {
     setChapterId(nextSub.chapters[0]?.id ?? "");
     setStudyTab("module");
     setExampleIdx(0);
+    setRevealedStepCount(1);
     setRevealedFormulaIds([]);
   }
 
@@ -221,6 +227,7 @@ export function AsasWorkspace() {
     setSelectedKey(null);
     setHintStage(0);
     setAiDrawerOpen(false);
+    setCheatSheetOpen(false);
     setScratchpadOpen(false);
     setStreak(0);
     setBestStreak(0);
@@ -370,6 +377,7 @@ export function AsasWorkspace() {
     setSelectedKey(null);
     setHintStage(0);
     setAiDrawerOpen(false);
+    setCheatSheetOpen(false);
     setJustEnqueuedRemedial(false);
   }, [currentIndex, finishSession, history, isAnswered, questions.length]);
 
@@ -379,6 +387,11 @@ export function AsasWorkspace() {
     function onKeyDown(e: KeyboardEvent) {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === "Escape") {
+        if (cheatSheetOpen) {
+          e.preventDefault();
+          setCheatSheetOpen(false);
+          return;
+        }
         if (aiDrawerOpen) {
           e.preventDefault();
           setAiDrawerOpen(false);
@@ -390,13 +403,19 @@ export function AsasWorkspace() {
           return;
         }
       }
+      if ((e.key === "c" || e.key === "C") && sessionMode !== "tryout") {
+        e.preventDefault();
+        playTapSound();
+        setCheatSheetOpen((o) => !o);
+        return;
+      }
       if (e.key === "t" || e.key === "T") {
         e.preventDefault();
         playTapSound();
         setAiDrawerOpen((o) => !o);
         return;
       }
-      if (aiDrawerOpen) return;
+      if (aiDrawerOpen || cheatSheetOpen) return;
       if (e.key === "s" || e.key === "S") {
         e.preventDefault();
         setScratchpadOpen((o) => !o);
@@ -433,7 +452,17 @@ export function AsasWorkspace() {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [aiDrawerOpen, currentQuestion, handleAdvance, handleSelectOption, isAnswered, scratchpadOpen, view]);
+  }, [
+    handleSelectOption,
+    isAnswered,
+    scratchpadOpen,
+    sessionMode,
+    view,
+    aiDrawerOpen,
+    cheatSheetOpen,
+    currentQuestion,
+    handleAdvance,
+  ]);
 
   const formatMMSS = (sec: number) => {
     const m = Math.floor(sec / 60);
@@ -515,6 +544,24 @@ export function AsasWorkspace() {
                 <SoundOffIcon size={17} className="text-[var(--ink-muted)]" />
               )}
             </button>
+            {sessionMode !== "tryout" && (
+              <button
+                type="button"
+                onClick={() => {
+                  playTapSound();
+                  setCheatSheetOpen((o) => !o);
+                }}
+                title="Buka Contekan Bab Ini [C]"
+                className={`inline-flex items-center gap-1.5 px-2.5 min-h-[36px] rounded-lg border text-xs font-extrabold cursor-pointer transition-colors ${
+                  cheatSheetOpen
+                    ? "bg-[var(--ochre-tint)] border-[var(--ochre-border)] text-[var(--ochre-ink)]"
+                    : "bg-[var(--surface-canvas)] border-[var(--border-structural)] hover:bg-[var(--surface-secondary)] text-[var(--ink-primary)]"
+                }`}
+              >
+                <BookOpenIcon size={15} />
+                <span className="hidden sm:inline">Contekan [C]</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -772,6 +819,11 @@ export function AsasWorkspace() {
           question={currentQuestion}
           isAnswered={isAnswered}
           selectedKey={selectedKey}
+        />
+        <AsasCheatSheetModal
+          open={cheatSheetOpen}
+          onClose={() => setCheatSheetOpen(false)}
+          chapter={getAsasChapter(subject, currentQuestion.chapterId)}
         />
         <ScratchpadOverlay open={scratchpadOpen} onClose={() => setScratchpadOpen(false)} onUsed={() => {}} />
       </div>
@@ -1167,6 +1219,7 @@ export function AsasWorkspace() {
                     playTapSound();
                     setChapterId(ch.id);
                     setExampleIdx(0);
+                    setRevealedStepCount(1);
                     setRevealedFormulaIds([]);
                   }}
                   className={`inline-flex items-center gap-2 px-3.5 min-h-[38px] rounded-xl border text-xs sm:text-sm font-extrabold cursor-pointer transition-colors ${
@@ -1406,6 +1459,32 @@ export function AsasWorkspace() {
                     </div>
                   </div>
 
+                  {/* 1B. Fondasi Hitung Dasar Anti-Slip */}
+                  {chapter.foundationBasics && chapter.foundationBasics.length > 0 && (
+                    <div className="p-4 sm:p-5 rounded-xl border border-[var(--border-structural)] bg-[var(--surface-secondary)]/55 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-xs font-extrabold uppercase tracking-wide text-[var(--ink-primary)]">
+                          Fondasi Hitung Dasar Anti-Slip (Pahami Dulu Biar Nggak Salah Hitung Kecil!)
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        {chapter.foundationBasics.map((fb, idx) => (
+                          <div
+                            key={idx}
+                            className="p-3 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-structural)] space-y-1 text-xs leading-relaxed"
+                          >
+                            <div className="font-extrabold text-[var(--accent-text-on-secondary)]">
+                              <MathText text={fb.label} />
+                            </div>
+                            <div className="text-[var(--ink-primary)]">
+                              <MathText text={fb.explanation} />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {/* 2. Tabel Contekan Anti-Blank */}
                   <div className="space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1450,12 +1529,34 @@ export function AsasWorkspace() {
                     </div>
                   </div>
 
-                  {/* 3. Bedah Contoh Soal 1-per-1 (Clean Stepper) */}
+                  {/* 3. Bedah Contoh Soal 1-per-1 (Clean Stepper + Active Reveal + Variation Tip) */}
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-sm sm:text-base font-extrabold">
-                        Bedah Contoh Soal Pelan-Pelan ({allExamples.length} Pola)
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-sm sm:text-base font-extrabold">
+                          Bedah Contoh Soal Pelan-Pelan ({allExamples.length} Pola)
+                        </h3>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            playTapSound();
+                            setStepByStepExampleMode((m) => {
+                              const next = !m;
+                              setRevealedStepCount(next ? 0 : activeExample.steps.length);
+                              return next;
+                            });
+                          }}
+                          className={`px-2.5 min-h-[28px] rounded-lg border text-[11px] font-extrabold cursor-pointer transition-colors ${
+                            stepByStepExampleMode
+                              ? "bg-[var(--olive-fill)] border-[var(--olive-fill)] text-white"
+                              : "bg-[var(--surface-elevated)] border-[var(--border-structural)] text-[var(--ink-secondary)] hover:bg-[var(--surface-secondary)]"
+                          }`}
+                        >
+                          {stepByStepExampleMode
+                            ? "Mode Aktif: Buka 1 per 1 (ON)"
+                            : "Aktifkan Buka Langkah 1 per 1"}
+                        </button>
+                      </div>
                       {allExamples.length > 1 && (
                         <div className="flex flex-wrap gap-1.5">
                           {allExamples.map((_, idx) => {
@@ -1467,6 +1568,7 @@ export function AsasWorkspace() {
                                 onClick={() => {
                                   playTapSound();
                                   setExampleIdx(idx);
+                                  setRevealedStepCount(stepByStepExampleMode ? 0 : 99);
                                 }}
                                 className={`px-3 min-h-[32px] rounded-lg border text-xs font-extrabold cursor-pointer transition-colors ${
                                   active
@@ -1485,7 +1587,7 @@ export function AsasWorkspace() {
                     <div className="p-4 sm:p-5 rounded-xl border border-[var(--border-structural)] bg-[var(--surface-canvas)] space-y-4">
                       <div className="space-y-1">
                         <div className="text-xs font-extrabold uppercase tracking-wide text-[var(--ochre-ink)]">
-                          {activeExample.title}
+                          <MathText text={activeExample.title} />
                         </div>
                         {activeExample.whenToUse && (
                           <div className="text-xs font-bold text-[var(--ink-secondary)]">
@@ -1499,7 +1601,10 @@ export function AsasWorkspace() {
                       </div>
 
                       <div className="space-y-3">
-                        {activeExample.steps.map((st, idx) => (
+                        {(stepByStepExampleMode
+                          ? activeExample.steps.slice(0, revealedStepCount)
+                          : activeExample.steps
+                        ).map((st, idx) => (
                           <div key={idx} className="pl-3.5 border-l-2 border-[var(--accent-primary)] space-y-1.5">
                             <div className="text-xs sm:text-sm font-extrabold text-[var(--accent-text-on-secondary)]">
                               <MathText text={st.stepLabel} />
@@ -1514,11 +1619,41 @@ export function AsasWorkspace() {
                             )}
                           </div>
                         ))}
+
+                        {stepByStepExampleMode && revealedStepCount < activeExample.steps.length && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              playHintSound();
+                              setRevealedStepCount((c) => c + 1);
+                            }}
+                            className="w-full py-3 rounded-xl border-2 border-dashed border-[var(--ochre-border)] bg-[var(--ochre-tint)] text-[var(--ochre-ink)] text-xs sm:text-sm font-extrabold cursor-pointer hover:opacity-90"
+                          >
+                            {revealedStepCount === 0
+                              ? "Tebak langkah pertamanya di kepalamu dulu... Klik untuk Buka Langkah 1!"
+                              : `Lanjut Buka Langkah ${revealedStepCount + 1} dari ${activeExample.steps.length} →`}
+                          </button>
+                        )}
                       </div>
 
-                      <div className="pt-2.5 border-t border-[var(--border-structural)] text-sm font-extrabold text-[var(--accent-text-on-secondary)]">
-                        Jawaban Akhir: <MathText text={activeExample.finalAnswer} />
-                      </div>
+                      {(!stepByStepExampleMode || revealedStepCount >= activeExample.steps.length) && (
+                        <>
+                          <div className="pt-2.5 border-t border-[var(--border-structural)] text-sm font-extrabold text-[var(--accent-text-on-secondary)]">
+                            Jawaban Akhir: <MathText text={activeExample.finalAnswer} />
+                          </div>
+
+                          {activeExample.variationTip && (
+                            <div className="p-3.5 rounded-xl bg-[var(--olive-tint)] border border-[var(--olive-fill)]/35 space-y-1 text-xs sm:text-sm leading-relaxed">
+                              <div className="text-xs font-extrabold uppercase tracking-wide text-[var(--olive-ink)]">
+                                Cara Kembangin Kalau Soal Diubah / Dipelintir Guru:
+                              </div>
+                              <div className="text-[var(--ink-primary)] font-medium">
+                                <MathText text={activeExample.variationTip} />
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      )}
                     </div>
                   </div>
 
@@ -1537,6 +1672,14 @@ export function AsasWorkspace() {
                     </div>
                   </div>
 
+                  {/* 5. Interactive Pre-Quiz Maturity Check ("Tebak Jurus Tanpa Ngitung") */}
+                  <AsasMaturityCheck
+                    chapter={chapter}
+                    chapterQuestions={subject.questions.filter((q) => q.chapterId === chapter.id)}
+                    onStartWarmup={() => startSession("warmup", chapter.id)}
+                    onStartChapter={() => startSession("chapter", chapter.id)}
+                  />
+
                   <div className="flex flex-wrap justify-between items-center gap-2 pt-1">
                     <button
                       type="button"
@@ -1552,14 +1695,11 @@ export function AsasWorkspace() {
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
-                        onClick={() => {
-                          playTapSound();
-                          setStudyTab("formulas");
-                        }}
+                        onClick={() => startSession("warmup", chapter.id)}
                         className="btn-secondary min-h-[42px] px-4 text-sm"
                       >
-                        <BookOpenIcon size={15} />
-                        <span>Lanjut ke Peta Rumus</span>
+                        <PlayIcon size={15} />
+                        <span>Pemanasan Mudah Dulu</span>
                       </button>
                       <button
                         type="button"

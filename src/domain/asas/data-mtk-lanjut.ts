@@ -65,6 +65,20 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
           "Fungsi sepotong-sepotong itu seperti jembatan yang dibangun dari sisi kiri ($x < c$) dan dari sisi kanan ($x \\ge c$). Supaya mobil bisa lewat (limitnya ADA), tinggi ujung jembatan kiri dan kanan di titik sambungan $x = c$ WAJIB sama persis!",
         takeaway: "Limit fungsi sepotong-sepotong di $x = c$ ada jika dan hanya jika nilai rumus kiri saat $x=c$ sama dengan nilai rumus kanan saat $x=c$.",
       },
+      foundationBasics: [
+        {
+          label: "Aturan Tanda Pangkat Negatif (Sering Bikin Salah Hitung!)",
+          explanation: "Pangkat GENAP selalu positif: $(-2)^2 = +4$. Pangkat GANJIL tetap negatif: $(-2)^3 = -8$. Hati-hati $-3(-2) = +6$!",
+        },
+        {
+          label: "Rumus Faktorisasi Wajib untuk Limit $0/0$",
+          explanation: "Selisih kuadrat: $x^2 - a^2 = (x - a)(x + a)$ (contoh $x^2 - 9 = (x-3)(x+3)$). Kalau terbalik $(3 - x)$ dicoret dengan $(x - 3)$, hasilnya **$-1$** (bukan $+1$!).",
+        },
+        {
+          label: "Cara Baca Kuadrat Sempurna $(px - q)^2$",
+          explanation: "$(3x - 6)^2 = (3x)^2 - 2(3x)(6) + 6^2 = 9x^2 - 36x + 36$. Jangan lupa suku tengah $-2pqx$!",
+        },
+      ],
       decisionGuide: [
         {
           cue: "Limit polinom / perkalian linear & akar biasa (Kisi #1, #2, #3)",
@@ -137,27 +151,66 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
         },
       ],
       workedExample: {
-        title: "Contoh Penerapan 1 · Mencari Konstanta Fungsi Sepotong-Sepotong (Kisi #27)",
-        whenToUse: "Dipakai saat fungsi punya 2 baris rumus berbeda untuk $x < c$ dan $x \\ge c$ dan diminta agar limitnya ADA.",
-        problem: "Agar fungsi $f(x) = x^2 + kx - 1$ untuk $x < 3$ dan $f(x) = 4x + 2$ untuk $x \\ge 3$ memiliki nilai limit di $x = 3$, tentukan nilai $k$!",
+        title: "Contoh Penerapan 1 (Dasar) · Substitusi Polinom, Akar & Parameter (Kisi #1-#3)",
+        whenToUse: "Dipakai saat fungsi berupa polinom atau perkalian akar biasa tanpa penyebut nol.",
+        problem: "Diketahui $\\displaystyle \\lim_{x \\to 2} (x^3 - ax^2 + 3x - 4) = 6$. Tentukan nilai parameter $a$!",
         steps: [
           {
-            stepLabel: "Langkah 1 · Tulis Syarat Limit Ada di Titik Batas $x = 3$",
-            detail: "Limit kiri (pakai rumus $x < 3$) harus sama dengan limit kanan (pakai rumus $x \\ge 3$).",
-            math: "$$\\lim_{x \\to 3^-} (x^2 + kx - 1) = \\lim_{x \\to 3^+} (4x + 2)$$",
+            stepLabel: "Langkah 1 · Langsung Masukkan $x = 2$ ke Setiap Suku",
+            detail: "Karena bukan pecahan $0/0$, ganti setiap huruf $x$ dengan angka $2$.",
+            math: "$$2^3 - a(2^2) + 3(2) - 4 = 6 \\implies 8 - 4a + 6 - 4 = 6$$",
           },
           {
-            stepLabel: "Langkah 2 · Substitusi $x = 3$ ke Kedua Ruas lalu Cari $k$",
-            detail: "Masukkan $x = 3$ dan selesaikan persamaan linearnya.",
-            math: "$$3^2 + 3k - 1 = 4(3) + 2 \\implies 8 + 3k = 14 \\implies 3k = 6 \\implies k = 2$$",
+            stepLabel: "Langkah 2 · Rapikan Angka dan Pindah Ruas",
+            detail: "Jumlahkan $8 + 6 - 4 = 10$, lalu pindahkan sehingga tersisa $a$.",
+            math: "$$10 - 4a = 6 \\implies 4a = 4 \\implies a = 1$$",
           },
         ],
-        finalAnswer: "$k = 2$",
+        finalAnswer: "$a = 1$",
+        variationTip: "Kalau tidak ada huruf parameter (seperti Kisi #1 & #3: $\\lim_{x \\to 3} (2x-1)\\sqrt{3x+7}$), lebih gampang lagi: langsung masukkan $x = 3 \\implies 5 \\times \\sqrt{16} = 20$!",
       },
       extraExamples: [
         {
-          title: "Contoh Penerapan 2 · Selisih Akar dan Fungsi Linear di Tak Hingga (Kisi #6)",
-          whenToUse: "Dipakai saat $x \\to \\infty$ dari bentuk akar kuadrat dikurangi garis linear.",
+          title: "Contoh Penerapan 2 · Pecahan Rasional $0/0$ dengan Pemfaktoran (Kisi #21)",
+          whenToUse: "Dipakai saat memasukkan angka $x = c$ ke pecahan menghasilkan $0/0$.",
+          problem: "Tentukan nilai dari $\\displaystyle \\lim_{x \\to 4} \\dfrac{x^2 - x - 12}{x^2 - 16}$!",
+          steps: [
+            {
+              stepLabel: "Langkah 1 · Cek $0/0$ lalu Faktorkan Munculkan $(x - 4)$!",
+              detail: "Karena $x \\to 4$, PASTI ada faktor $(x - 4)$ di atas dan di bawah! Atas: $(x - 4)(x + 3)$; bawah selisih kuadrat: $(x - 4)(x + 4)$.",
+              math: "$$\\lim_{x \\to 4} \\dfrac{(x - 4)(x + 3)}{(x - 4)(x + 4)}$$",
+            },
+            {
+              stepLabel: "Langkah 2 · Coret $(x - 4)$ lalu Masukkan $x = 4$",
+              detail: "Setelah pembuat nol hilang, aman untuk memasukkan $x = 4$.",
+              math: "$$\\dfrac{4 + 3}{4 + 4} = \\dfrac{7}{8}$$",
+            },
+          ],
+          finalAnswer: "$\\dfrac{7}{8}$",
+          variationTip: "Kalau di penyebut tertulis terbalik $(16 - x^2) = (4 - x)(4 + x)$, saat $(x - 4)$ dicoret dengan $(4 - x)$ jangan lupa muncul tanda **minus ($-1$)**!",
+        },
+        {
+          title: "Contoh Penerapan 3 · Mencari Konstanta Fungsi Sepotong-Sepotong (Kisi #11 & #27)",
+          whenToUse: "Dipakai saat fungsi punya 2 baris rumus berbeda untuk $x < c$ dan $x \\ge c$ dan diminta agar limitnya ADA.",
+          problem: "Agar fungsi $f(x) = x^2 + kx - 1$ untuk $x < 3$ dan $f(x) = 4x + 2$ untuk $x \\ge 3$ memiliki nilai limit di $x = 3$, tentukan nilai $k$!",
+          steps: [
+            {
+              stepLabel: "Langkah 1 · Tulis Syarat Limit Ada di Titik Batas $x = 3$",
+              detail: "Limit kiri (pakai rumus $x < 3$) harus sama dengan limit kanan (pakai rumus $x \\ge 3$).",
+              math: "$$\\lim_{x \\to 3^-} (x^2 + kx - 1) = \\lim_{x \\to 3^+} (4x + 2)$$",
+            },
+            {
+              stepLabel: "Langkah 2 · Substitusi $x = 3$ ke Kedua Ruas lalu Cari $k$",
+              detail: "Masukkan $x = 3$ dan selesaikan persamaan linearnya.",
+              math: "$$3^2 + 3k - 1 = 4(3) + 2 \\implies 8 + 3k = 14 \\implies 3k = 6 \\implies k = 2$$",
+            },
+          ],
+          finalAnswer: "$k = 2$",
+          variationTip: "Kalau tidak ada huruf $k$ (Kisi #11), masukkan angka batas ke cabang atas dan bawah: kalau hasilnya SAMA (misal $8$ dan $8$), jawabannya $8$; kalau BEDA (misal $5$ dan $8$), jawabannya **limit tidak ada**!",
+        },
+        {
+          title: "Contoh Penerapan 4 · Selisih Akar dan Fungsi Linear di Tak Hingga (Kisi #5 & #6)",
+          whenToUse: "Dipakai saat $x \\to \\infty$ dari bentuk akar kuadrat dikurangi akar kuadrat atau garis linear.",
           problem: "Hitung nilai dari $\\displaystyle \\lim_{x \\to \\infty} \\left(\\sqrt{9x^2 + 12x - 6} - 3x + 6\\right)$!",
           steps: [
             {
@@ -172,9 +225,10 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
             },
           ],
           finalAnswer: "$8$",
+          variationTip: "Kalau di soal kedua sukunya SUDAH sama-sama di dalam akar (Kisi #5: $\\sqrt{4x^2 + 10x - 3} - \\sqrt{4x^2 - 2x + 5}$), tidak usah menguadratkan apa pun! Langsung ambil $\\dfrac{10 - (-2)}{2\\sqrt{4}} = \\dfrac{12}{4} = 3$!",
         },
         {
-          title: "Contoh Penerapan 3 · Limit Tak Hingga Berpangkat Sama vs Lebih Besar (Kisi #4 & #26)",
+          title: "Contoh Penerapan 5 · Limit Tak Hingga Berpangkat Sama vs Lebih Besar (Kisi #4 & #26)",
           whenToUse: "Dipakai saat $x \\to \\infty$ pada pecahan polinomial.",
           problem: "Bandingkan $\\lim_{x \\to \\infty} \\dfrac{6x^4 - 3x^2}{2x^3 + 7x}$ dengan $\\lim_{x \\to \\infty} \\dfrac{(12x^2 + 2)^2}{(2x^3 + 3)(2 - 9x)}$!",
           steps: [
@@ -190,6 +244,7 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
             },
           ],
           finalAnswer: "$\\infty$ dan $-8$",
+          variationTip: "Kalau pangkat atas LEBIH KECIL dari pangkat bawah (misal $x^2$ dibagi $x^3$), jawabannya langsung **$0$** tanpa perlu menghitung angka!",
         },
       ],
     },
@@ -209,6 +264,16 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
           "Saat isi sudut $u$ mendekati $0$ (baik karena $x \\to 0$ maupun karena $u = x - a \\to 0$), nilai $\\sin u$ dan $\\tan u$ kembar persis dengan $u$. Makanya $\\dfrac{x - 3}{\\sin(x - 3)}$ langsung bisa dicoret jadi $1$!",
         takeaway: "Jangan mencoret $\\cos$! Hanya $\\sin(\\text{kotak})$ dan $\\tan(\\text{kotak})$ yang boleh dicoret saat isi kotaknya menuju $0$.",
       },
+      foundationBasics: [
+        {
+          label: "Sudut Istimewa & Konversi Radian ($\\pi = 180^\\circ$)",
+          explanation: "$\\pi/6 = 30^\\circ$, $\\pi/4 = 45^\\circ$, $\\pi/3 = 60^\\circ$, $\\pi/2 = 90^\\circ$. Hafal cepat: $\\sin 0 = 0$, $\\cos 0 = 1$, $\\tan 0 = 0$; $\\sin 45^\\circ = \\cos 45^\\circ = \\frac{1}{2}\\sqrt{2}$, $\\tan 45^\\circ = 1$.",
+        },
+        {
+          label: "Beda Perlakuan $\\sin/\\tan$ vs $\\cos$ Saat $x \\to 0$",
+          explanation: "$\\sin ax$ dan $\\tan ax$ menuju $0$ (boleh dicoret koefisiennya). Sedangkan $\\cos 0 = 1$ (AMAN, langsung ganti angka $1$!). Yang bahaya cuma $1 - \\cos 2kx = 2\\sin^2 kx$.",
+        },
+      ],
       decisionGuide: [
         {
           cue: "Substitusi sudut menghasilkan angka biasa bukan $0/0$ (Kisi #7)",
@@ -262,25 +327,45 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
         },
       ],
       workedExample: {
-        title: "Contoh Penerapan 1 · Aljabar per Sinus Bentuk $0/0$ di $x \\to a$ (Kisi #10)",
-        whenToUse: "Dipakai saat $x$ menuju angka $a \\neq 0$ dan penyebut memuat $\\sin(x - a)$.",
-        problem: "Tentukan nilai dari $\\displaystyle \\lim_{x \\to 3} \\dfrac{x^2 - x - 6}{\\sin(x - 3)}$!",
+        title: "Contoh Penerapan 1 (Dasar) · Substitusi Sudut & Rasio sin/tan (Kisi #7 & #9)",
+        whenToUse: "Dipakai pada soal pembuka limit trigonometri (substitusi langsung vs coret koefisien).",
+        problem: "Hitung (a) $\\lim_{x \\to \\pi/4} (\\sin 2x + \\tan x)$ dan (b) $\\lim_{x \\to 0} \\dfrac{\\sin 6x}{\\tan 2x}$!",
         steps: [
           {
-            stepLabel: "Langkah 1 · Faktorkan Pembilang Agar Muncul $(x - 3)$",
-            detail: "Saat $x = 3$ hasilnya $0/0$. Faktorkan $x^2 - x - 6 = (x - 3)(x + 2)$.",
+            stepLabel: "Langkah 1 · Bagian (a): Bukan Pecahan $0/0$, Langsung Masukkan $\\pi/4 = 45^\\circ$!",
+            detail: "$\\sin(2 \\cdot 45^\\circ) = \\sin 90^\\circ = 1$, dan $\\tan 45^\\circ = 1$.",
+            math: "$$1 + 1 = 2$$",
           },
           {
-            stepLabel: "Langkah 2 · Pasangkan $(x - 3)$ dengan $\\sin(x - 3)$",
-            detail: "Karena saat $x \\to 3$ nilai $(x - 3) \\to 0$, maka $\\dfrac{x - 3}{\\sin(x - 3)} \\to 1$.",
-            math: "$$\\lim_{x \\to 3} \\dfrac{x - 3}{\\sin(x - 3)} \\cdot (x + 2) = 1 \\times (3 + 2) = 5$$",
+            stepLabel: "Langkah 2 · Bagian (b): Bentuk $0/0$ Saat $x \\to 0$, Ambil Rasio Koefisien!",
+            detail: "Koefisien di depan $x$ pada pembilang adalah $6$ dan pada penyebut adalah $2$.",
+            math: "$$\\dfrac{6}{2} = 3$$",
           },
         ],
-        finalAnswer: "$5$",
+        finalAnswer: "(a) $2$ dan (b) $3$",
+        variationTip: "Kalau muncul penjumlahan seperti $\\dfrac{\\sin 6x + \\tan 4x}{2x}$, bagi koefisiennya masing-masing dengan $2$: $\\dfrac{6 + 4}{2} = 5$!",
       },
       extraExamples: [
         {
-          title: "Contoh Penerapan 2 · Reduksi $1 - \\cos 4x$ (Kisi #8)",
+          title: "Contoh Penerapan 2 · Aljabar per Sinus Bentuk $0/0$ di $x \\to a$ (Kisi #10)",
+          whenToUse: "Dipakai saat $x$ menuju angka $a \\neq 0$ dan penyebut memuat $\\sin(x - a)$.",
+          problem: "Tentukan nilai dari $\\displaystyle \\lim_{x \\to 3} \\dfrac{x^2 - x - 6}{\\sin(x - 3)}$!",
+          steps: [
+            {
+              stepLabel: "Langkah 1 · Faktorkan Pembilang Agar Muncul $(x - 3)$",
+              detail: "Saat $x = 3$ hasilnya $0/0$. Faktorkan $x^2 - x - 6 = (x - 3)(x + 2)$.",
+            },
+            {
+              stepLabel: "Langkah 2 · Pasangkan $(x - 3)$ dengan $\\sin(x - 3)$",
+              detail: "Karena saat $x \\to 3$ nilai $(x - 3) \\to 0$, maka $\\dfrac{x - 3}{\\sin(x - 3)} \\to 1$.",
+              math: "$$\\lim_{x \\to 3} \\dfrac{x - 3}{\\sin(x - 3)} \\cdot (x + 2) = 1 \\times (3 + 2) = 5$$",
+            },
+          ],
+          finalAnswer: "$5$",
+          variationTip: "Kalau penyebutnya $\\sin(2x - 6)$, keluarkan angka $2$ dulu menjadi $\\sin(2(x - 3))$, sehingga rasio $\\dfrac{x - 3}{\\sin 2(x - 3)}$ bernilai $\\dfrac{1}{2}$ dikali $(3 + 2) = \\dfrac{5}{2}$!",
+        },
+        {
+          title: "Contoh Penerapan 3 · Reduksi $1 - \\cos 4x$ (Kisi #8)",
           whenToUse: "Dipakai saat muncul $1 - \\cos(ax)$ dan $x \\to 0$.",
           problem: "Hitung $\\displaystyle \\lim_{x \\to 0} \\dfrac{1 - \\cos 4x}{x\\tan 2x}$!",
           steps: [
@@ -296,24 +381,7 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
             },
           ],
           finalAnswer: "$4$",
-        },
-        {
-          title: "Contoh Penerapan 3 · Limit Identitas $\\cos^2 2x$ di $x \\to \\pi/4$",
-          whenToUse: "Dipakai saat substitusi sudut bukan $0$ menghasilkan $0/0$ akibat $1 - \\sin$.",
-          problem: "Hitung $\\displaystyle \\lim_{x \\to \\pi/4} \\dfrac{4 - 4\\sin 2x}{\\cos^2 2x}$!",
-          steps: [
-            {
-              stepLabel: "Langkah 1 · Faktorkan Identitas $\\cos^2 2x = 1 - \\sin^2 2x$",
-              detail: "Ubah menjadi $(1 - \\sin 2x)(1 + \\sin 2x)$ agar pembuat nolnya tercoret.",
-              math: "$$\\dfrac{4(1 - \\sin 2x)}{(1 - \\sin 2x)(1 + \\sin 2x)} = \\dfrac{4}{1 + \\sin 2x}$$",
-            },
-            {
-              stepLabel: "Langkah 2 · Masukkan $x = \\pi/4$",
-              detail: "$\\sin(2 \\cdot \\pi/4) = \\sin(\\pi/2) = 1$.",
-              math: "$$\\dfrac{4}{1 + 1} = 2$$",
-            },
-          ],
-          finalAnswer: "$2$",
+          variationTip: "Kalau soalnya terbalik $\\cos 4x - 1$ (angka $1$ di belakang), hasilnya tinggal diberi tanda **minus**: $-2\\sin^2 2x \\implies -4$!",
         },
       ],
     },
@@ -333,6 +401,20 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
           "Bayangkan air mancur di pusat $(a, b)$ menyemprotkan air sejauh jari-jari $r$ ke segala arah. Kalau jarakmu ke pusat KURANG dari $r$ ($K < 0$), bajumu basah (di dalam lingkaran). Kalau PAS sama dengan $r$ ($K = 0$), kamu berdiri tepat di bibir kolam (pada lingkaran). Kalau ditarik pagar lurus menyentuh bibir kolam di 1 titik, itulah Garis Singgung ($D = 0$)!",
         takeaway: "Di dalam lingkaran $\\iff$ hasil substitusi $< 0$ (atau $< r^2$); pada lingkaran $\\iff$ hasil substitusi $= 0$; garis menyinggung $\\iff D = 0$.",
       },
+      foundationBasics: [
+        {
+          label: "Apa beda Absis vs Ordinat? (Wajib Tahu untuk Kisi #25!)",
+          explanation: "Pada titik $(x, y)$: **Absis** adalah angka depan ($x$), **Ordinat** adalah angka belakang ($y$). Jadi kalau pusat elips $(2, -1)$, absis pusatnya adalah $2$!",
+        },
+        {
+          label: "Trik Melengkapkan Kuadrat Sempurna Tanpa Pusing",
+          explanation: "Ubah $x^2 + bx$ menjadi $\\left(x + \\dfrac{b}{2}\\right)^2 - \\left(\\dfrac{b}{2}\\right)^2$. Contoh: $x^2 - 4x = (x - 2)^2 - 4$!",
+        },
+        {
+          label: "Cara Baca Pertidaksamaan Kuadrat $(m - 4)(m + 2) < 0$",
+          explanation: "Tanda **kurang dari ($< 0$)** jawabannya SELALU terjepit di tengah: $-2 < m < 4$. Kalau **lebih dari ($> 0$)** jawabannya menyebar: $m < -2$ atau $m > 4$.",
+        },
+      ],
       decisionGuide: [
         {
           cue: "Persamaan lingkaran dari pusat & jari-jari / titik pusat bentuk umum (Kisi #12-#15, #23)",
@@ -408,22 +490,22 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
         },
       ],
       workedExample: {
-        title: "Contoh Penerapan 1 · Garis Singgung Lingkaran Umum Jurus Bagi Adil (Kisi #18)",
-        whenToUse: "Dipakai saat diketahui lingkaran bentuk umum $x^2+y^2+Ax+By+C=0$ dan titik singgung $(x_1, y_1)$.",
-        problem: "Tentukan persamaan garis singgung lingkaran $x^2 + y^2 - 6x + 4y - 12 = 0$ di titik $(7, 1)$!",
+        title: "Contoh Penerapan 1 (Dasar) · Persamaan & Pusat Lingkaran / Taman Kota (Kisi #12-#15, #23)",
+        whenToUse: "Dipakai saat menyusun persamaan lingkaran dari pusat & jari-jari atau membaca pusat bentuk umum.",
+        problem: "Sebuah taman kota berbentuk lingkaran berpusat di $P(3, -2)$ dengan panjang diameter $10$ meter. Tentukan persamaan batas tepi taman tersebut!",
         steps: [
           {
-            stepLabel: "Langkah 1 · Terapkan Jurus Bagi Adil pada Setiap Suku",
-            detail: "Ganti $x^2 \\to 7x$, $y^2 \\to 1y$, $-6x \\to -3(x + 7)$, dan $+4y \\to +2(y + 1)$.",
-            math: "$$7x + 1y - 3(x + 7) + 2(y + 1) - 12 = 0$$",
+            stepLabel: "Langkah 1 · Hati-hati! Ubah Diameter Menjadi Jari-jari $r$ Dulu!",
+            detail: "Diameter $d = 10$ meter berarti jari-jari $r = \\dfrac{10}{2} = 5$ meter, sehingga $r^2 = 5^2 = 25$.",
           },
           {
-            stepLabel: "Langkah 2 · Buka Kurung dan Rapikan",
-            detail: "Kumpulkan sesama suku $x$, suku $y$, dan konstanta.",
-            math: "$$7x + y - 3x - 21 + 2y + 2 - 12 = 0 \\implies 4x + 3y - 31 = 0$$",
+            stepLabel: "Langkah 2 · Masukkan ke Rumus $(x - a)^2 + (y - b)^2 = r^2$",
+            detail: "Pusat $(a, b) = (3, -2)$. Ingat dikurang negatif jadi tambah: $y - (-2) = y + 2$!",
+            math: "$$(x - 3)^2 + (y + 2)^2 = 25$$",
           },
         ],
-        finalAnswer: "$4x + 3y - 31 = 0$",
+        finalAnswer: "$(x - 3)^2 + (y + 2)^2 = 25$",
+        variationTip: "Kalau pusatnya di $O(0, 0)$ (Kisi #12), lebih gampang lagi: langsung $x^2 + y^2 = r^2$! Kalau diminta mencari pusat dari $x^2 + y^2 - 6x + 4y - 12 = 0$ (Kisi #15), bagi koefisien $x$ dan $y$ dengan $-2$: pusat $= (3, -2)$!",
       },
       extraExamples: [
         {
@@ -443,10 +525,11 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
             },
           ],
           finalAnswer: "$\\dfrac{(x - 2)^2}{25} + \\dfrac{(y + 1)^2}{9} = 1$ ($a = 5$, absis pusat $= 2$)",
+          variationTip: "Kalau ditanya **ordinat pusat**, ambil pasangan $y$-nya yaitu $-1$. Kalau angka bawah terbesar ada di bawah $(y-k)^2$ (misal $36$), maka $a = \\sqrt{36} = 6$ (elips vertikal)!",
         },
         {
-          title: "Contoh Penerapan 3 · Batas Parameter Agar Titik di Dalam Lingkaran (Kisi #16)",
-          whenToUse: "Dipakai saat mencari batas $m$ supaya titik terletak di dalam lingkaran.",
+          title: "Contoh Penerapan 3 · Batas Parameter Agar Titik di Dalam Lingkaran (Kisi #16 & #22)",
+          whenToUse: "Dipakai saat mencari batas $m$ supaya titik terletak di dalam atau pada lingkaran.",
           problem: "Tentukan batas nilai $m$ agar titik $A(2, m)$ terletak di dalam lingkaran $x^2 + y^2 - 4x - 2y - 4 = 0$!",
           steps: [
             {
@@ -461,6 +544,45 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
             },
           ],
           finalAnswer: "$-2 < m < 4$",
+          variationTip: "Kalau kalimatnya diganti **'titik terletak PADA lingkaran'** (Kisi #22), ganti tanda $<$ menjadi **$=$**: $(m - 4)(m + 2) = 0 \\implies m = 4$ atau $m = -2$!",
+        },
+        {
+          title: "Contoh Penerapan 4 · Garis Singgung Lingkaran Jurus Bagi Adil (Kisi #18 & #19)",
+          whenToUse: "Dipakai saat diketahui lingkaran dan TITIK SINGGUNG $(x_1, y_1)$ pada lingkaran.",
+          problem: "Tentukan persamaan garis singgung lingkaran $x^2 + y^2 - 6x + 4y - 12 = 0$ di titik $(7, 1)$!",
+          steps: [
+            {
+              stepLabel: "Langkah 1 · Terapkan Jurus Bagi Adil pada Setiap Suku",
+              detail: "Ganti $x^2 \\to 7x$, $y^2 \\to 1y$, $-6x \\to -3(x + 7)$, dan $+4y \\to +2(y + 1)$.",
+              math: "$$7x + 1y - 3(x + 7) + 2(y + 1) - 12 = 0$$",
+            },
+            {
+              stepLabel: "Langkah 2 · Buka Kurung dan Rapikan",
+              detail: "Kumpulkan sesama suku $x$, suku $y$, dan konstanta.",
+              math: "$$7x + y - 3x - 21 + 2y + 2 - 12 = 0 \\implies 4x + 3y - 31 = 0$$",
+            },
+          ],
+          finalAnswer: "$4x + 3y - 31 = 0$",
+          variationTip: "Kalau lingkarannya berpusat di $(0,0)$ seperti $x^2 + y^2 = 20$ di titik $(-2, 4)$ (Kisi #19), jauh lebih cepat: langsung $-2x + 4y = 20 \\implies x - 2y + 10 = 0$!",
+        },
+        {
+          title: "Contoh Penerapan 5 · Garis Singgung Bergradien $m$ & Diskriminan (Kisi #17 & #20)",
+          whenToUse: "Dipakai saat diketahui GRADIEN $m$ garis singgung atau mencari nilai diskriminan $D$.",
+          problem: "Tentukan persamaan garis singgung lingkaran $(x - 1)^2 + (y + 2)^2 = 5$ yang bergradien $m = 2$!",
+          steps: [
+            {
+              stepLabel: "Langkah 1 · Baca Pusat $(a, b) = (1, -2)$ dan $r = \\sqrt{5}$",
+              detail: "Masukkan ke rumus $y - b = m(x - a) \\pm r\\sqrt{1 + m^2}$.",
+              math: "$$y - (-2) = 2(x - 1) \\pm \\sqrt{5}\\sqrt{1 + 2^2}$$",
+            },
+            {
+              stepLabel: "Langkah 2 · Hitung $\\sqrt{5}\\cdot\\sqrt{5} = 5$ dan Pindah Ruas",
+              detail: "Didapat dua garis singgung sejajar.",
+              math: "$$y + 2 = 2x - 2 \\pm 5 \\implies y = 2x - 4 \\pm 5 \\implies y = 2x + 1 \\text{ atau } y = 2x - 9$$",
+            },
+          ],
+          finalAnswer: "$y = 2x + 1$ atau $y = 2x - 9$",
+          variationTip: "Kalau di soal dikatakan **'sejajar garis $2x - y + 7 = 0$'**, cari dulu gradiennya $m = -a/b = 2$ lalu pakai rumus yang sama! Kalau **'tegak lurus'**, balik dan lawan tanda gradiennya ($m_2 = -1/m_1$).",
         },
       ],
     },
@@ -480,6 +602,20 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
           "Posisi mobil adalah $s(t)$. Turunan pertamanya $v(t) = s'(t)$ adalah jarum speedometer (kecepatan). Turunan keduanya $a(t) = s''(t)$ adalah injakan pedal gas/rem (percepatan)! Di kurva kubik, titik belok ($f''(x)=0$) adalah titik saat setir mobil beralih dari belok kanan ke belok kiri.",
         takeaway: "Naik: $f'>0$ $\\;|\\;$ Turun: $f'<0$ $\\;|\\;$ Maks/Min: $f'=0$ $\\;|\\;$ Titik Belok & Percepatan: pakai turunan KEDUA $f''$!",
       },
+      foundationBasics: [
+        {
+          label: "Rumus Dasar Turunan Aljabar & Pangkat Negatif",
+          explanation: "Pangkat turun ke depan untuk mengali, lalu pangkatnya berkurang $1$: $(a x^n)' = a\\cdot n x^{n-1}$. Turunan angka sendirian (konstanta, misal $+7$) adalah **$0$**! Pecahan $\\dfrac{6}{x^3}$ wajib diubah jadi $6x^{-3}$ dulu $\\to$ turunannya $-18x^{-4} = -\\dfrac{18}{x^4}$.",
+        },
+        {
+          label: "3 Turunan Trigonometri Wajib Hafal (Jangan Tertukar Minus!)",
+          explanation: "$(\\sin x)' = \\cos x$ (positif); **Jika huruf depannya C (**$\\cos$**), turunannya pasti MINUS**: $(\\cos x)' = -\\sin x$; $(\\tan x)' = \\sec^2 x$.",
+        },
+        {
+          label: "Cara Menguji Garis Bilangan Naik vs Turun",
+          explanation: "Setelah dapat pembuat nol $f'(x) = 0$ (misal $x = 1$ dan $x = 5$), masukkan angka gampang $x = 0$ ke $f'(x)$: kalau positif ($+$) berarti NAIK, kalau negatif ($-$) berarti TURUN!",
+        },
+      ],
       decisionGuide: [
         {
           cue: "Turunan polinom, pangkat negatif, $\\tan x$, atau $\\cos x$ (Kisi #28, #29, #30)",
@@ -541,28 +677,67 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
         },
       ],
       workedExample: {
-        title: "Contoh Penerapan 1 · Menentukan Titik Belok Fungsi Kubik (Kisi #39)",
-        whenToUse: "Dipakai saat diminta koordinat titik belok dari fungsi berderajat tiga $f(x) = ax^3 + bx^2 + cx + d$.",
-        problem: "Tentukan koordinat titik belok dari kurva $f(x) = x^3 - 6x^2 + 9x + 2$!",
+        title: "Contoh Penerapan 1 (Dasar) · Pangkat Negatif, Trig & Aturan Rantai (Kisi #28-#32)",
+        whenToUse: "Dipakai saat mencari turunan fungsi pecahan $a/x^n$, $\\tan x$, $\\cos x$, maupun $\\sin^n(ax+b)$.",
+        problem: "Tentukan turunan pertama dari (a) $f(x) = \\dfrac{6}{x^3} + 3\\tan x - 4\\cos x$ dan (b) $g(x) = \\sin^3(2x + 1)$!",
         steps: [
           {
-            stepLabel: "Langkah 1 · Turunkan Dua Kali lalu Samakan $f''(x) = 0$",
-            detail: "Cari $f'(x)$ dulu, lalu turunkan sekali lagi untuk mendapat $f''(x)$.",
-            math: "$$f'(x) = 3x^2 - 12x + 9 \\implies f''(x) = 6x - 12 = 0 \\implies x = 2$$",
+            stepLabel: "Langkah 1 · Bagian (a): Ubah $6/x^3$ Jadi $6x^{-3}$ lalu Turunkan Suku demi Suku",
+            detail: "Ingat $-3 - 1 = -4$ dan turunan $-4\\cos x$ adalah $-4(-\\sin x) = +4\\sin x$.",
+            math: "$$f'(x) = -18x^{-4} + 3\\sec^2 x + 4\\sin x = -\\dfrac{18}{x^4} + 3\\sec^2 x + 4\\sin x$$",
           },
           {
-            stepLabel: "Langkah 2 · Masukkan $x = 2$ ke Fungsi Awal $f(x)$",
-            detail: "Hitung pasangan ordinat $y = f(2)$.",
-            math: "$$f(2) = 2^3 - 6(2^2) + 9(2) + 2 = 8 - 24 + 18 + 2 = 4$$",
+            stepLabel: "Langkah 2 · Bagian (b): Kupas 3 Lapis Aturan Rantai (Pangkat $\\to$ Sin $\\to$ Sudut)",
+            detail: "Lapis 1 (pangkat $3$): $3\\sin^2(2x+1)$ $\\times$ Lapis 2 (turunan $\\sin$): $\\cos(2x+1)$ $\\times$ Lapis 3 (turunan $2x+1$): $2$.",
+            math: "$$g'(x) = 3\\sin^2(2x+1)\\cdot\\cos(2x+1)\\cdot 2 = 6\\sin^2(2x+1)\\cos(2x+1)$$",
           },
         ],
-        finalAnswer: "$(2, 4)$",
+        finalAnswer: "(a) $-\\dfrac{18}{x^4} + 3\\sec^2 x + 4\\sin x$, (b) $6\\sin^2(2x+1)\\cos(2x+1)$",
+        variationTip: "Kalau opsi pilihan ganda menyembunyikan $\\sin(2x+1)\\cos(2x+1)$, ingat rumus sudut rangkap $2\\sin A\\cos A = \\sin 2A$, sehingga $6\\sin^2 A\\cos A = 3\\sin A\\cdot(2\\sin A\\cos A) = 3\\sin(2x+1)\\sin(4x+2)$!",
       },
       extraExamples: [
         {
-          title: "Contoh Penerapan 2 · Masalah Kontekstual Keuntungan Maksimum (Kisi #40)",
-          whenToUse: "Dipakai saat diketahui fungsi biaya produksi $B(x)$ dan harga jual per barang.",
-          problem: "Biaya memproduksi $x$ barang adalah $B(x) = x^2 + 20x + 300$ (ribu rupiah) dan harga jual tiap barang Rp100.000 (100 ribu rupiah). Berapa keuntungan maksimumnya?",
+          title: "Contoh Penerapan 2 · Garis Singgung Kurva & Interval Naik/Turun (Kisi #33-#35)",
+          whenToUse: "Dipakai saat mencari PGS kurva di titik $(x_1, y_1)$ atau selang fungsi naik/turun.",
+          problem: "Tentukan interval nilai $x$ agar fungsi $f(x) = x^3 - 3x^2 - 9x + 5$ **turun**!",
+          steps: [
+            {
+              stepLabel: "Langkah 1 · Syarat Fungsi Turun adalah $f'(x) < 0$",
+              detail: "Turunkan $f(x)$ lalu bagi kedua ruas dengan $3$ agar mudah difaktorkan.",
+              math: "$$3x^2 - 6x - 9 < 0 \\implies x^2 - 2x - 3 < 0$$",
+            },
+            {
+              stepLabel: "Langkah 2 · Faktorkan Pertidaksamaan",
+              detail: "Pembuat nol di $x = -1$ dan $x = 3$; tanda $<$ berarti berada di antara kedua akar.",
+              math: "$$(x - 3)(x + 1) < 0 \\implies -1 < x < 3$$",
+            },
+          ],
+          finalAnswer: "$-1 < x < 3$",
+          variationTip: "Kalau yang ditanya **fungsi NAIK** (Kisi #34), tinggal balik tandanya menjadi $> 0 \\implies x < -1$ atau $x > 3$! Kalau ditanya **garis singgung di $x = 2$** (Kisi #33), gradiennya $m = f'(2)$, lalu masukkan ke $y - y_1 = m(x - x_1)$.",
+        },
+        {
+          title: "Contoh Penerapan 3 · Titik Belok Kubik & Percepatan Kinematika (Kisi #37 & #39)",
+          whenToUse: "Dipakai saat soal menyebut 'titik belok' atau 'percepatan benda $a(t)$' (sama-sama pakai turunan KEDUA!).",
+          problem: "Tentukan koordinat titik belok dari kurva $f(x) = x^3 - 6x^2 + 9x + 2$!",
+          steps: [
+            {
+              stepLabel: "Langkah 1 · Turunkan Dua Kali lalu Samakan $f''(x) = 0$",
+              detail: "Cari $f'(x)$ dulu, lalu turunkan sekali lagi untuk mendapat $f''(x)$.",
+              math: "$$f'(x) = 3x^2 - 12x + 9 \\implies f''(x) = 6x - 12 = 0 \\implies x = 2$$",
+            },
+            {
+              stepLabel: "Langkah 2 · Masukkan $x = 2$ ke Fungsi Awal $f(x)$",
+              detail: "Hitung pasangan ordinat $y = f(2)$.",
+              math: "$$f(2) = 2^3 - 6(2^2) + 9(2) + 2 = 8 - 24 + 18 + 2 = 4$$",
+            },
+          ],
+          finalAnswer: "$(2, 4)$",
+          variationTip: "Untuk soal **percepatan saat $t = 3$ detik** dari posisi $s(t)$ (Kisi #37), caranya kembar: turunkan $2$ kali dapat $a(t) = s''(t)$, lalu masukkan $t = 3$!",
+        },
+        {
+          title: "Contoh Penerapan 4 · Masalah Kontekstual Keuntungan & Luas Maksimum (Kisi #38 & #40)",
+          whenToUse: "Dipakai saat diketahui biaya produksi / keliling pagar dan diminta keuntungan atau luas MAKSIMUM.",
+          problem: "Biaya memproduksi $x$ barang adalah $B(x) = x^2 + 20x + 300$ (ribu rupiah) dan harga jual tiap barang Rp100.000 ($100$ ribu rupiah). Berapa keuntungan maksimumnya?",
           steps: [
             {
               stepLabel: "Langkah 1 · Susun Fungsi Keuntungan $U(x) = R(x) - B(x)$",
@@ -576,9 +751,10 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
             },
           ],
           finalAnswer: "Rp1.300.000,00",
+          variationTip: "Hati-hati kalau harga jual diberikan **per barang sebagai fungsi** (misal $(120 - x)$ ribu per unit): kalikan dengan $x$ dulu supaya jadi pendapatan total $R(x) = x(120 - x) = 120x - x^2$, baru dikurangi biaya!",
         },
         {
-          title: "Contoh Penerapan 3 · Interval Fungsi Trigonometri Turun (Kisi #36)",
+          title: "Contoh Penerapan 5 · Interval Fungsi Trigonometri Turun (Kisi #36)",
           whenToUse: "Dipakai saat mencari selang sudut di mana fungsi trigonometri turun ($f'(x) < 0$).",
           problem: "Pada interval $0^\\circ \\le x \\le 360^\\circ$, tentukan interval agar $f(x) = \\sin x + \\cos x$ turun!",
           steps: [
@@ -594,6 +770,7 @@ export const MTK_LANJUT_SUBJECT: AsasSubject = {
             },
           ],
           finalAnswer: "$45^\\circ < x < 225^\\circ$",
+          variationTip: "Kalau bingung menyelesaikan persamaan trig, pakai trik cerdas PG: turunkan $f'(x)$, lalu **uji $1$ angka sudut yang berbeda antar opsi A-E** (misal $90^\\circ$ atau $180^\\circ$) untuk melihat mana yang menghasilkan $f'(x) < 0$!",
         },
       ],
     },

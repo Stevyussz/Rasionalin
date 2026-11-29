@@ -58,6 +58,20 @@ export const MTK_WAJIB_SUBJECT: AsasSubject = {
           "Kalau memilih Andi sebagai Ketua & Budi sebagai Sekretaris, lalu ditukar jadi Budi Ketua & Andi Sekretaris -> susunannya BEDA (pakai PERMUTASI). Tapi kalau Andi & Budi dipilih bareng untuk beli gorengan (sama-sama jadi anggota regu/tim) -> ditukar posisinya tetap orang yang SAMA saja (pakai KOMBINASI, hasilnya dibagi biar tidak dobel!).",
         takeaway: "Urutan beda (jabatan, PIN, angka ribuan) = Permutasi; urutan tidak ngaruh (pilih tim, soal, salam-salaman) = Kombinasi.",
       },
+      foundationBasics: [
+        {
+          label: "Apa itu tanda seru $n!$ (Faktorial)?",
+          explanation: "Artinya kalikan mundur sampai $1$: $3! = 3\\times 2\\times 1 = 6$, $4! = 24$, $5! = 120$, $6! = 720$. Khusus $0! = 1$ (bukan $0$!).",
+        },
+        {
+          label: "Cara hitung $C(n, r)$ kilat 5 detik tanpa rumus panjang",
+          explanation: "Untuk $C(8, 3)$: tulis $3$ angka mundur dari $8$ di atas, lalu bagi $3!$ di bawah $\\implies \\dfrac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = 8 \\times 7 = 56$!",
+        },
+        {
+          label: "Kapan dikali ($\\times$) vs kapan ditambah ($+$)?",
+          explanation: "Kalau kejadiannya **berurutan / sekaligus** (pilih pria DAN wanita) $\\to$ **KALI ($\\times$)**. Kalau **pecah kasus alternatif** (Kasus 1 ATAU Kasus 2) $\\to$ **TAMBAH ($+$)**.",
+        },
+      ],
       decisionGuide: [
         {
           cue: "Rute pergi-pulang atau susun 4 angka berbeda ($> 3.000$, genap)",
@@ -124,66 +138,106 @@ export const MTK_WAJIB_SUBJECT: AsasSubject = {
         },
       ],
       workedExample: {
-        title: "Contoh Penerapan 1 · Bilangan Genap Berbeda > 3.000 (Syarat Ganda)",
-        whenToUse: "Dipakai saat menyusun bilangan dari kartu angka dengan dua syarat sekaligus (misal ribuan dan genap).",
-        problem: "Dari angka 1, 2, 3, 4, 5, 6 disusun bilangan GENAP 4 angka berbeda yang nilainya lebih dari 3.000. Ada berapa banyak bilangan?",
+        title: "Contoh Penerapan 1 (Dasar) · Rute Pergi-Pulang Tanpa Jalur Sama",
+        whenToUse: "Dipakai saat pergi dari A ke B ke C lalu pulang lewat jalur/pintu yang berbeda dari saat berangkat.",
+        problem: "Dari Kota A ke Kota B ada $4$ jalur dan dari B ke C ada $3$ jalur. Berapa banyak cara pergi dari A ke C melalui B lalu pulang lagi ke A melalui B jika saat pulang TIDAK BOLEH melewati jalur yang sama?",
         steps: [
           {
-            stepLabel: "Langkah 1 · Kenapa Wajib Dipecah 2 Kasus?",
-            detail: "Ribuan bisa 3, 4, 5, 6. Angka 4 dan 6 juga bisa jadi SATUAN (syarat genap). Agar tidak bentrok hitungan sisa angkanya, pecah ribuan jadi Ganjil vs Genap!",
+            stepLabel: "Langkah 1 · Hitung Rute Pergi (A ke B lalu B ke C)",
+            detail: "Saat berangkat semua jalur masih bebas dipakai: $4$ pilihan (A ke B) dikali $3$ pilihan (B ke C).",
+            math: "$$\\text{Pergi} = 4 \\times 3 = 12\\text{ cara}$$",
           },
           {
-            stepLabel: "Langkah 2 · Kasus A (Ribuan Ganjil: 3 atau 5 -> 2 pilihan)",
-            detail: "Karena 3 dan 5 tidak terpakai di satuan genap, seluruh {2, 4, 6} aman untuk satuan (3 pilihan). Tengah sisa 4 angka dan 3 angka.",
-            math: "$$2 \\times 4 \\times 3 \\times 3 = 72\\text{ bilangan}$$",
-          },
-          {
-            stepLabel: "Langkah 3 · Kasus B (Ribuan Genap: 4 atau 6 -> 2 pilihan)",
-            detail: "Karena 1 angka genap sudah dipakai di ribuan, satuan genap dari {2, 4, 6} hanya tersisa 2 pilihan! Tengah sisa 4 dan 3 angka.",
-            math: "$$2 \\times 4 \\times 3 \\times 2 = 48\\text{ bilangan}$$",
-          },
-          {
-            stepLabel: "Langkah 4 · Gabungkan Kasus",
-            detail: "Jumlahkan Kasus A dan B.",
-            math: "$$72 + 48 = 120\\text{ bilangan}$$",
+            stepLabel: "Langkah 2 · Hitung Rute Pulang (C ke B lalu B ke A) dikurangi $1$!",
+            detail: "Karena $1$ jalur C-B dan $1$ jalur B-A sudah dipakai berangkat, saat pulang dari C ke B sisa $3 - 1 = 2$ jalur, dan B ke A sisa $4 - 1 = 3$ jalur.",
+            math: "$$\\text{Total} = 4 \\times 3 \\times 2 \\times 3 = 72\\text{ cara}$$",
           },
         ],
-        finalAnswer: "120 bilangan",
+        finalAnswer: "$72$ cara",
+        variationTip: "Kalau soalnya diubah guru menjadi **'boleh melewati jalur yang sama'**, jangan dikurangi $1$! Langsung kalikan ulang: $4 \\times 3 \\times 3 \\times 4 = 144$. Kalau soal **masuk-keluar stadion $6$ pintu lewat pintu berbeda**, cukup $6 \\times 5 = 30$!",
       },
       extraExamples: [
         {
           title: "Contoh Penerapan 2 · Meja Bundar (Siklis) + Kelompok Berdampingan",
           whenToUse: "Dipakai saat ada kalimat 'duduk melingkar mengelilingi meja bundar' dan 'A dan B selalu berdekatan'.",
-          problem: "7 pengurus OSIS rapat duduk melingkar di meja bundar. Jika Ketua dan Sekretaris HARUS selalu duduk berdampingan, ada berapa susunan duduk?",
+          problem: "$7$ pengurus OSIS rapat duduk melingkar di meja bundar. Jika Ketua dan Sekretaris HARUS selalu duduk berdampingan, ada berapa susunan duduk?",
           steps: [
             {
               stepLabel: "Langkah 1 · Ikat Kelompok yang Berdampingan Jadi 1 Karung",
-              detail: "(Ketua + Sekretaris) diikat menjadi 1 objek besar. Jadi di meja bundar sekarang hanya terlihat 5 orang lain + 1 karung = 6 objek!",
+              detail: "(Ketua + Sekretaris) diikat menjadi $1$ objek besar. Jadi di meja bundar sekarang hanya terlihat $5$ orang lain $+ 1$ karung $= 6$ objek!",
             },
             {
               stepLabel: "Langkah 2 · Pakai Rumus Siklis lalu Kalikan Putaran Dalam Karung",
-              detail: "Siklis 6 objek = (6 - 1)! = 5! = 120. Di dalam karung, Ketua & Sekretaris bisa duduk kanan-kiri atau kiri-kanan = 2! = 2.",
+              detail: "Siklis $6$ objek $= (6 - 1)! = 5! = 120$. Di dalam karung, Ketua & Sekretaris bisa duduk kanan-kiri atau kiri-kanan $= 2! = 2$.",
               math: "$$(6 - 1)! \\times 2! = 120 \\times 2 = 240\\text{ susunan}$$",
             },
           ],
-          finalAnswer: "240 susunan",
+          finalAnswer: "$240$ susunan",
+          variationTip: "Kalau diubah jadi **$3$ staf humas selalu berdampingan** dari $6$ orang melingkar: ikat $3$ orang jadi $1$ karung $\\to$ sisa $4$ objek melingkar $= (4-1)! \\times 3! = 6 \\times 6 = 36$! Kalau duduknya **berjajar lurus** (bukan meja bundar), jangan dikurangi $1$, langsung $4! \\times 3!$!",
         },
         {
-          title: "Contoh Penerapan 3 · Kombinasi Pilih Tim dengan Syarat 'Minimal'",
-          whenToUse: "Dipakai saat membentuk tim/regu dari kelompok pria & wanita dengan syarat paling sedikit k orang.",
-          problem: "Dari 6 siswa putra dan 4 siswa putri dipilih tim cerdas cermat berisi 4 orang. Jika disyaratkan PALING SEDIKIT 2 siswa putri, berapa banyak caranya?",
+          title: "Contoh Penerapan 3 · Bilangan Genap Berbeda $> 3.000$ (Syarat Ganda)",
+          whenToUse: "Dipakai saat menyusun bilangan dari kartu angka dengan dua syarat sekaligus (misal ribuan dan genap).",
+          problem: "Dari angka $1, 2, 3, 4, 5, 6$ disusun bilangan GENAP $4$ angka berbeda yang nilainya lebih dari $3.000$. Ada berapa banyak bilangan?",
           steps: [
             {
-              stepLabel: "Langkah 1 · Pecah Semua Komposisi Putri yang Memenuhi (>= 2 Putri)",
-              detail: "Total 4 orang berarti kemungkinannya: (2 putri + 2 putra), (3 putri + 1 putra), atau (4 putri + 0 putra).",
+              stepLabel: "Langkah 1 · Kenapa Wajib Dipecah 2 Kasus?",
+              detail: "Ribuan bisa $3, 4, 5, 6$. Angka $4$ dan $6$ juga bisa jadi SATUAN (syarat genap). Agar tidak bentrok hitungan sisa angkanya, pecah ribuan jadi Ganjil vs Genap!",
+            },
+            {
+              stepLabel: "Langkah 2 · Kasus A (Ribuan Ganjil: $3$ atau $5 \\to 2$ pilihan)",
+              detail: "Karena $3$ dan $5$ tidak terpakai di satuan genap, seluruh $\\{2, 4, 6\\}$ aman untuk satuan ($3$ pilihan). Tengah sisa $4$ angka dan $3$ angka.",
+              math: "$$2 \\times 4 \\times 3 \\times 3 = 72\\text{ bilangan}$$",
+            },
+            {
+              stepLabel: "Langkah 3 · Kasus B (Ribuan Genap: $4$ atau $6 \\to 2$ pilihan)",
+              detail: "Karena $1$ angka genap sudah dipakai di ribuan, satuan genap dari $\\{2, 4, 6\\}$ hanya tersisa $2$ pilihan! Tengah sisa $4$ dan $3$ angka.",
+              math: "$$2 \\times 4 \\times 3 \\times 2 = 48\\text{ bilangan}$$",
+            },
+            {
+              stepLabel: "Langkah 4 · Gabungkan Kasus",
+              detail: "Jumlahkan Kasus A dan B.",
+              math: "$$72 + 48 = 120\\text{ bilangan}$$",
+            },
+          ],
+          finalAnswer: "$120$ bilangan",
+          variationTip: "Kalau soalnya cuma punya **1 syarat** (misal *'kurang dari $4.000$'* tanpa syarat genap), TIDAK PERLU pecah kasus! Isi saja kotak ribuan dulu, lalu sisa angka tinggal dikalikan mundur ($n-1$, $n-2$, dst.).",
+        },
+        {
+          title: "Contoh Penerapan 4 · Kombinasi Pilih Tim dengan Orang Wajib Ikut",
+          whenToUse: "Dipakai saat memilih tim/soal tapi ada anggota/nomor tertentu yang WAJIB terpilih.",
+          problem: "Dari $10$ soal esai, peserta wajib mengerjakan $6$ soal, tetapi nomor $1$ dan nomor $2$ WAJIB dikerjakan. Berapa banyak pilihan soal yang dapat diambil?",
+          steps: [
+            {
+              stepLabel: "Langkah 1 · Kurangi Total Pilihan & Kuota dengan yang Sudah Wajib!",
+              detail: "Karena $2$ soal sudah dikunci otomatis, peserta tinggal memilih $6 - 2 = 4$ soal lagi dari sisa $10 - 2 = 8$ soal.",
+            },
+            {
+              stepLabel: "Langkah 2 · Hitung Kombinasi Sisanya $C(8, 4)$",
+              detail: "Tulis $4$ angka mundur dari $8$ dibagi $4!$.",
+              math: "$$C(8, 4) = \\dfrac{8 \\times 7 \\times 6 \\times 5}{4 \\times 3 \\times 2 \\times 1} = 70\\text{ cara}$$",
+            },
+          ],
+          finalAnswer: "$70$ cara",
+          variationTip: "Kalau kalimatnya diganti **'1 orang dilarang ikut / sedang sakit'**, total orang $n$ dikurangi $1$, tapi jumlah kursi $r$ yang dipilih TETAP utuh!",
+        },
+        {
+          title: "Contoh Penerapan 5 · Kombinasi Pilih Tim dengan Syarat 'Paling Sedikit'",
+          whenToUse: "Dipakai saat membentuk tim/regu dari kelompok pria & wanita dengan syarat paling sedikit $k$ orang.",
+          problem: "Dari $6$ siswa putra dan $4$ siswa putri dipilih tim cerdas cermat berisi $4$ orang. Jika disyaratkan PALING SEDIKIT $2$ siswa putri, berapa banyak caranya?",
+          steps: [
+            {
+              stepLabel: "Langkah 1 · Pecah Semua Komposisi Putri yang Memenuhi ($\\ge 2$ Putri)",
+              detail: "Total $4$ orang berarti kemungkinannya: ($2$ putri $+ 2$ putra), ($3$ putri $+ 1$ putra), atau ($4$ putri $+ 0$ putra).",
             },
             {
               stepLabel: "Langkah 2 · Hitung Masing-masing lalu Jumlahkan",
-              detail: "Pakai Kombinasi C(n, r) karena semua anggota tim kedudukannya setara.",
+              detail: "Pakai Kombinasi $C(n, r)$ karena semua anggota tim kedudukannya setara.",
               math: "$$C(4,2)C(6,2) + C(4,3)C(6,1) + C(4,4) = (6\\times 15) + (4\\times 6) + 1 = 90 + 24 + 1 = 115\\text{ cara}$$",
             },
           ],
-          finalAnswer: "115 cara",
+          finalAnswer: "$115$ cara",
+          variationTip: "Kalau diganti **'paling banyak $2$ putri'**, arahnya turun ke bawah: hitung kasus ($2$ putri $+ 2$ putra) $+$ ($1$ putri $+ 3$ putra) $+$ ($0$ putri $+ 4$ putra)!",
         },
       ],
     },
@@ -203,6 +257,20 @@ export const MTK_WAJIB_SUBJECT: AsasSubject = {
           "Bayangkan ada $10$ kelereng di kantong gelap: $3$ emas dan $7$ biasa. Peluangmu mendapat emas sekali ambil ya tinggal $3/10$. Kalau diminta peluang dapat **minimal 1** emas dari $2$ kali ambil, daripada menghitung satu-satu ($1$ emas + $2$ emas), lebih cepat hitung peluang gagal total (semua biasa) lalu kurangkan dari $1$!",
         takeaway: "Kata 'ATAU' = tambah; kata 'DAN' / bertahap = kali; kata 'MINIMAL SATU' = $1 - P(\\text{tidak ada sama sekali})$.",
       },
+      foundationBasics: [
+        {
+          label: "Ruang Sampel Wajib Hafal ($n(S)$)",
+          explanation: "$1$ dadu $= 6$; **$2$ dadu $= 36$**; $1$ koin $= 2$; $3$ koin $= 2^3 = 8$; kartu *bridge* $= 52$ ($26$ merah, $26$ hitam, $4$ As).",
+        },
+        {
+          label: "Trik Cepat Jumlah Mata 2 Dadu ($n(S) = 36$)",
+          explanation: "Jumlah $7$ paling banyak ($6$ pasang). Makin ke pinggir berkurang $1$: jumlah $8$ atau $6$ ada $5$ pasang; jumlah $9$ atau $5$ ada $4$ pasang; jumlah $10$ atau $4$ ada $3$ pasang; jumlah $11$ atau $3$ ada $2$ pasang; jumlah $12$ atau $2$ cuma $1$ pasang!",
+        },
+        {
+          label: "Cara Kurangkan $1$ dengan Pecahan",
+          explanation: "Ubah angka $1$ menjadi pecahan berpenyebut sama: $1 - \\dfrac{3}{66} = \\dfrac{66}{66} - \\dfrac{3}{66} = \\dfrac{63}{66}$, lalu kecilkan bagi $3 \\to \\dfrac{21}{22}$.",
+        },
+      ],
       decisionGuide: [
         {
           cue: "Peluang 1 kejadian / ambil bola sekaligus / duduk berdampingan",
@@ -274,32 +342,28 @@ export const MTK_WAJIB_SUBJECT: AsasSubject = {
         },
       ],
       workedExample: {
-        title: "Contoh Penerapan 1 · Trik Komplemen 'Minimal 1 Bola Putih'",
-        whenToUse: "Dipakai saat mengambil 2 atau lebih bola dan ditanya peluang 'minimal 1 warna X'.",
-        problem: "Dalam sebuah kantong terdapat 9 bola putih dan 3 bola merah. Dari kantong tersebut diambil 2 bola sekaligus secara acak. Berapa peluang terambil minimal 1 bola putih?",
+        title: "Contoh Penerapan 1 (Dasar) · Peluang 'ATAU' & Frekuensi Harapan",
+        whenToUse: "Dipakai saat ada kata 'atau' pada bola bernomor / dadu, serta saat percobaan diulang $N$ kali.",
+        problem: "Dalam kotak ada $20$ bola bernomor $1$ sampai $20$. Diambil $1$ bola acak. Berapa peluang terambil nomor **ganjil ATAU kelipatan $3$**?",
         steps: [
           {
-            stepLabel: "Langkah 1 · Kenapa Pakai $1 - P(\\text{tidak ada putih})$?",
-            detail: "Minimal 1 putih berarti bisa $(1\\text{ putih } 1\\text{ merah})$ ATAU $(2\\text{ putih})$. Lawannya cuma $1$ kasus: semuanya MERAH!",
+            stepLabel: "Langkah 1 · Hitung Anggota Ganjil $n(A)$ dan Kelipatan 3 $n(B)$",
+            detail: "Dari $1$ sampai $20$: separuhnya ganjil $\\to n(A) = 10$. Kelipatan $3$ adalah $\\{3, 6, 9, 12, 15, 18\\} \\to n(B) = 6$.",
           },
           {
-            stepLabel: "Langkah 2 · Hitung Semesta $n(S) = C(12, 2)$ dan Lawannya $C(3, 2)$",
-            detail: "Total bola $9 + 3 = 12$. Ambil $2$ dari $12$, dan lawan (ambil $2$ merah dari $3$):",
-            math: "$$n(S) = C(12, 2) = \\dfrac{12 \\times 11}{2} = 66, \\qquad C(3, 2) = 3$$",
-          },
-          {
-            stepLabel: "Langkah 3 · Kurangkan dari $1$",
-            detail: "Peluang minimal $1$ putih $= 1 - \\dfrac{3}{66}$.",
-            math: "$$P = 1 - \\dfrac{3}{66} = \\dfrac{63}{66} = \\dfrac{21}{22}$$",
+            stepLabel: "Langkah 2 · Cek Apakah Ada Angka Kembar (Irisan $A \\cap B$)?",
+            detail: "Angka yang ganjil SEKALIGUS kelipatan $3$ adalah $\\{3, 9, 15\\} \\to$ ada $3$ angka! Kurangi supaya tidak terhitung dobel.",
+            math: "$$P(A \\cup B) = \\dfrac{10 + 6 - 3}{20} = \\dfrac{13}{20}$$",
           },
         ],
-        finalAnswer: "$\\dfrac{21}{22}$",
+        finalAnswer: "$\\dfrac{13}{20}$",
+        variationTip: "Kalau soal dilanjutkan **'percobaan diulang $100$ kali, berapa frekuensi harapannya?'**, tinggal kalikan peluang tadi dengan $100$: $\\dfrac{13}{20} \\times 100 = 65$ kali!",
       },
       extraExamples: [
         {
           title: "Contoh Penerapan 2 · Pindah 1 Bola dari Kotak A ke Kotak B",
           whenToUse: "Dipakai saat $1$ bola dipindahkan dari kotak pertama ke kotak kedua lalu diambil lagi dari kotak kedua.",
-          problem: "Kotak A berisi 8 bola merah dan 4 bola putih. Kotak B berisi 6 bola merah dan 9 bola putih. Sebuah bola diambil acak dari A lalu dimasukkan ke B. Kemudian dari B diambil acak 1 bola. Berapa peluang terambil bola putih dari B?",
+          problem: "Kotak A berisi $8$ bola merah dan $4$ bola putih. Kotak B berisi $6$ bola merah dan $9$ bola putih. Sebuah bola diambil acak dari A lalu dimasukkan ke B. Kemudian dari B diambil acak $1$ bola. Berapa peluang terambil bola putih dari B?",
           steps: [
             {
               stepLabel: "Langkah 1 · Pecah 2 Cabang (Bola Pindahan Bisa Merah atau Putih)",
@@ -312,11 +376,53 @@ export const MTK_WAJIB_SUBJECT: AsasSubject = {
             },
           ],
           finalAnswer: "$\\dfrac{7}{12}$",
+          variationTip: "Kalau soalnya bukan pindah bola melainkan **'memilih salah satu dari 2 dompet secara acak lalu mengambil 1 koin'**, caranya mirip: $\\dfrac{1}{2}\\cdot P(\\text{Dompet I}) + \\dfrac{1}{2}\\cdot P(\\text{Dompet II})$!",
         },
         {
-          title: "Contoh Penerapan 3 · Peluang Minimal 2 Orang Masuk Final",
-          whenToUse: "Dipakai saat 3 orang punya peluang masing-masing dan ditanya peluang 'minimal 2 berhasil'.",
-          problem: "Peluang Fahri, Rian, dan Sisca masuk final berturut-turut $3/4$, $4/5$, dan $2/3$. Berapa peluang minimal 2 di antara 3 siswa masuk final?",
+          title: "Contoh Penerapan 3 · Trik Komplemen 'Minimal 1 Bola Putih'",
+          whenToUse: "Dipakai saat mengambil $2$ atau lebih bola sekaligus dan ditanya peluang 'minimal $1$ warna X'.",
+          problem: "Dalam sebuah kantong terdapat $9$ bola putih dan $3$ bola merah. Dari kantong tersebut diambil $2$ bola sekaligus secara acak. Berapa peluang terambil minimal $1$ bola putih?",
+          steps: [
+            {
+              stepLabel: "Langkah 1 · Kenapa Pakai $1 - P(\\text{tidak ada putih})$?",
+              detail: "Minimal $1$ putih berarti bisa ($1$ putih $1$ merah) ATAU ($2$ putih). Lawannya cuma $1$ kasus: semuanya MERAH!",
+            },
+            {
+              stepLabel: "Langkah 2 · Hitung Semesta $n(S) = C(12, 2)$ dan Lawannya $C(3, 2)$",
+              detail: "Total bola $9 + 3 = 12$. Ambil $2$ dari $12$, dan lawan (ambil $2$ merah dari $3$):",
+              math: "$$n(S) = C(12, 2) = \\dfrac{12 \\times 11}{2} = 66, \\qquad C(3, 2) = 3$$",
+            },
+            {
+              stepLabel: "Langkah 3 · Kurangkan dari $1$",
+              detail: "Peluang minimal $1$ putih $= 1 - \\dfrac{3}{66}$.",
+              math: "$$P = 1 - \\dfrac{3}{66} = \\dfrac{63}{66} = \\dfrac{21}{22}$$",
+            },
+          ],
+          finalAnswer: "$\\dfrac{21}{22}$",
+          variationTip: "Kalau diambilnya **3 bola sekaligus**, rumusnya persis sama: tinggal ubah bawahnya jadi $C(12, 3)$ dan atasnya $C(3, 3) = 1$!",
+        },
+        {
+          title: "Contoh Penerapan 4 · Ambil Berturut-turut TANPA Pengembalian",
+          whenToUse: "Dipakai saat benda diambil satu per satu dan TIDAK dikembalikan lagi ke kotak.",
+          problem: "Kotak berisi $6$ bola kuning dan $4$ bola biru. Diambil $2$ bola satu per satu **tanpa pengembalian**. Berapa peluang terambil pertama kuning dan kedua biru?",
+          steps: [
+            {
+              stepLabel: "Langkah 1 · Pengambilan Pertama (Total Bola Masih Utuh $10$)",
+              detail: "Peluang bola pertama kuning $= \\dfrac{6}{10}$.",
+            },
+            {
+              stepLabel: "Langkah 2 · Pengambilan Kedua (Total Bola Berkurang $1$ Jadi $9$!)",
+              detail: "Karena $1$ bola kuning sudah di luar, total bola sisa $9$, sedangkan bola biru masih utuh $4$. Kalikan keduanya!",
+              math: "$$P = \\dfrac{6}{10} \\times \\dfrac{4}{9} = \\dfrac{24}{90} = \\dfrac{4}{15}$$",
+            },
+          ],
+          finalAnswer: "$\\dfrac{4}{15}$",
+          variationTip: "Kalau kedua-duanya minta warna yang SAMA (**pertama kuning DAN kedua kuning**), maka atas DAN bawah sama-sama berkurang $1$: $\\dfrac{6}{10} \\times \\dfrac{5}{9}$! Kalau **dengan pengembalian**, penyebutnya tetap $10$: $\\dfrac{6}{10} \\times \\dfrac{6}{10}$.",
+        },
+        {
+          title: "Contoh Penerapan 5 · Peluang Minimal 2 Orang Masuk Final",
+          whenToUse: "Dipakai saat $3$ orang punya peluang masing-masing dan ditanya peluang 'minimal $2$ berhasil'.",
+          problem: "Peluang Fahri, Rian, dan Sisca masuk final berturut-turut $3/4$, $4/5$, dan $2/3$. Berapa peluang minimal $2$ di antara $3$ siswa masuk final?",
           steps: [
             {
               stepLabel: "Langkah 1 · Tulis Peluang Gagal ($1 - P$) Masing-masing",
@@ -324,11 +430,12 @@ export const MTK_WAJIB_SUBJECT: AsasSubject = {
             },
             {
               stepLabel: "Langkah 2 · Jumlahkan Kasus (Tepat 2 Masuk) + (Ketiganya Masuk)",
-              detail: "Tepat 2 berarti 1 orang gagal (ada 3 kombinasi) plus kasus 3-3-nya lulus ($3/4 \\cdot 4/5 \\cdot 2/3$).",
+              detail: "Tepat $2$ berarti $1$ orang gagal (ada $3$ kombinasi) plus kasus ketiganya lulus ($3/4 \\cdot 4/5 \\cdot 2/3$).",
               math: "$$P = \\dfrac{3\\cdot 4\\cdot 1}{60} + \\dfrac{3\\cdot 1\\cdot 2}{60} + \\dfrac{1\\cdot 4\\cdot 2}{60} + \\dfrac{3\\cdot 4\\cdot 2}{60} = \\dfrac{12 + 6 + 8 + 24}{60} = \\dfrac{50}{60} = \\dfrac{5}{6}$$",
             },
           ],
           finalAnswer: "$\\dfrac{5}{6}$",
+          variationTip: "Kalau yang ditanya cuma **'tepat 1 orang lulus'**, cukup jumlahkan $3$ kasus saat $1$ orang lulus dikali $2$ temannya gagal!",
         },
       ],
     },

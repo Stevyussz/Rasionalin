@@ -118,6 +118,24 @@ describe("ASAS Kelas XII Sains Curriculum & Bank Soal", () => {
       seed: 7,
     });
     expect(firstCh.questions.every((q) => q.chapterId === mtk.chapters[0].id)).toBe(true);
+
+    // Chapter sessions must order difficulty progressively (dasar -> ujian -> hots) so HOTS never ambushes Q1
+    const rank = { dasar: 0, ujian: 1, hots: 2 };
+    for (let i = 1; i < firstCh.questions.length; i += 1) {
+      expect(rank[firstCh.questions[i].difficulty]).toBeGreaterThanOrEqual(
+        rank[firstCh.questions[i - 1].difficulty],
+      );
+    }
+
+    // Warmup mode must exclude HOTS questions
+    const warmup = buildAsasSession({
+      subjectId: "mtk-lanjut",
+      mode: "warmup",
+      chapterId: "mtkl-lingkaran-elips",
+      seed: 19,
+    });
+    expect(warmup.questions.length).toBeGreaterThanOrEqual(3);
+    expect(warmup.questions.every((q) => q.difficulty !== "hots")).toBe(true);
   });
 
   it("renders all KaTeX formulas cleanly without parse errors or stray unwrapped math tokens", () => {
@@ -142,6 +160,10 @@ describe("ASAS Kelas XII Sains Curriculum & Bank Soal", () => {
           fields.push({ loc: `${ch.id}.analogy.story`, text: ch.analogy.story });
           fields.push({ loc: `${ch.id}.analogy.takeaway`, text: ch.analogy.takeaway });
         }
+        ch.foundationBasics?.forEach((fb, i) => {
+          fields.push({ loc: `${ch.id}.foundation[${i}].label`, text: fb.label });
+          fields.push({ loc: `${ch.id}.foundation[${i}].explanation`, text: fb.explanation });
+        });
         ch.decisionGuide?.forEach((d, i) => {
           fields.push({ loc: `${ch.id}.decision[${i}].cue`, text: d.cue });
           fields.push({ loc: `${ch.id}.decision[${i}].formulaLatex`, text: d.formulaLatex });
@@ -164,6 +186,7 @@ describe("ASAS Kelas XII Sains Curriculum & Bank Soal", () => {
           if (ex.whenToUse) fields.push({ loc: `${ch.id}.ex.whenToUse`, text: ex.whenToUse });
           fields.push({ loc: `${ch.id}.ex.problem`, text: ex.problem });
           fields.push({ loc: `${ch.id}.ex.finalAnswer`, text: ex.finalAnswer });
+          if (ex.variationTip) fields.push({ loc: `${ch.id}.ex.variationTip`, text: ex.variationTip });
           ex.steps.forEach((st, i) => {
             fields.push({ loc: `${ch.id}.ex.step[${i}].label`, text: st.stepLabel });
             fields.push({ loc: `${ch.id}.ex.step[${i}].detail`, text: st.detail });

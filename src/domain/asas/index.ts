@@ -7,13 +7,16 @@ import type { AsasChapter, AsasQuestion, AsasSubject, AsasSubjectId } from "./ty
 
 export type {
   AsasChapter,
+  AsasDecisionRow,
   AsasFormulaCard,
+  AsasFoundationTip,
   AsasOneDayBlock,
   AsasOption,
   AsasOptionKey,
   AsasQuestion,
   AsasSubject,
   AsasSubjectId,
+  AsasWorkedExample,
   AsasWorkedStep,
 } from "./types";
 
@@ -47,7 +50,23 @@ function shuffleWithSeed<T>(items: T[], seedInput: number): T[] {
   return arr;
 }
 
-export type AsasSessionMode = "chapter" | "tryout" | "priority-all" | "all" | "wrong-only";
+function orderByProgressiveDifficulty(items: AsasQuestion[], seed: number): AsasQuestion[] {
+  const dasar = shuffleWithSeed(
+    items.filter((q) => q.difficulty === "dasar"),
+    seed + 11,
+  );
+  const ujian = shuffleWithSeed(
+    items.filter((q) => q.difficulty === "ujian"),
+    seed + 23,
+  );
+  const hots = shuffleWithSeed(
+    items.filter((q) => q.difficulty === "hots"),
+    seed + 37,
+  );
+  return [...dasar, ...ujian, ...hots];
+}
+
+export type AsasSessionMode = "chapter" | "warmup" | "tryout" | "priority-all" | "all" | "wrong-only";
 
 export function buildAsasSession(params: {
   subjectId: AsasSubjectId;
@@ -70,7 +89,19 @@ export function buildAsasSession(params: {
     return {
       title: `Remedial Soal Salah · ${subject.shortName}`,
       subtitle: "Basmi titik lemah sebelum masuk ruang ujian",
-      questions: shuffleWithSeed(list, seed),
+      questions: orderByProgressiveDifficulty(list, seed),
+    };
+  }
+
+  if (params.mode === "warmup" && params.chapterId) {
+    const ch = getAsasChapter(subject, params.chapterId);
+    const chapterQs = subject.questions.filter((q) => q.chapterId === ch.id);
+    const gentle = chapterQs.filter((q) => q.difficulty === "dasar" || q.difficulty === "ujian");
+    const picked = orderByProgressiveDifficulty(gentle.length > 0 ? gentle : chapterQs, seed).slice(0, 6);
+    return {
+      title: `Pemanasan Bertahap · Bab ${ch.order}: ${ch.shortTitle}`,
+      subtitle: "Mulai dari soal paling ramah untuk membangun percaya diri tanpa HOTS dadakan",
+      questions: picked,
     };
   }
 
@@ -79,8 +110,8 @@ export function buildAsasSession(params: {
     const qs = subject.questions.filter((q) => q.chapterId === ch.id);
     return {
       title: `${subject.shortName} · Bab ${ch.order}: ${ch.shortTitle}`,
-      subtitle: "Latihan terfokus per bab dengan Rumus & Pembahasan dari Nol",
-      questions: shuffleWithSeed(qs, seed),
+      subtitle: "Urutan bertahap Mudah → Ujian → HOTS agar otak tidak kaget",
+      questions: orderByProgressiveDifficulty(qs, seed),
     };
   }
 

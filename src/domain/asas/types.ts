@@ -30,6 +30,12 @@ export interface AsasWorkedExample {
   problem: string;
   steps: AsasWorkedStep[];
   finalAnswer: string;
+  variationTip?: string;
+}
+
+export interface AsasFoundationTip {
+  label: string;
+  explanation: string;
 }
 
 export interface AsasDecisionRow {
@@ -47,6 +53,7 @@ export interface AsasChapter {
   summary: string;
   coreIntuition: string;
   analogy?: AsasRealLifeAnalogy;
+  foundationBasics?: AsasFoundationTip[];
   decisionGuide?: AsasDecisionRow[];
   mentalChecklist: string[];
   formulas: AsasFormulaCard[];
